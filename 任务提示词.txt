@@ -1,0 +1,70 @@
+下面是一份为这个审查任务结构化整理的提示词。它直接给到 Meta_Kim 的 Critical→Fetch→Thinking 八阶段去执行，按 Type D（review/verification）路由，预计会调度 meta-prism（质量审查）+ meta-warden（最终 Gate），必要时 meta-conductor 编排并发、meta-scout 补外部证据。
+
+---
+📋 可直接复制使用的提示词
+
+【治理路由请求 / Meta_Kim Meta-Theory 触发】
+
+— 任务分类 —
+Type D: Review / Verification / Public-Ready（一致性 / 符合性审查 + 验证）
+
+— Critical: 意图与边界 —
+• 根目标：以 docs/SCS_Software_Requirement.md 和 docs/SCS_Software_Design.md 为唯一基线（Source of Truth），审查 docs/Phase_1_SDK_Step.md 至 docs/Phase_10_Integration_Step.md 的 10 份阶段设计与基线之间的一致性（consistency）和符合性（conformance）。
+• 成功标准（可被验证）：
+  1. 每份 Phase 文档都给出：基线锚点清单（指明引用了 Requirement 哪些章节、Design 哪些章节）、与基线的差异条目（缺失 / 偏离 / 扩展 / 冲突）、以及每条差异的严重级（Blocker / Major / Minor / Noise）。
+  2. 产出 1 份《一致性符合性审查报告》，含跨 → 设计项 →阶段实现项），以及每条发现的：原文引用 + 定位（文件 + 章节/行号）+ 修复建议。
+  3. 报告以 1 份主交付物（Markdown）形式呈现，便于直接提交或挂入知识图谱。
+• 非目标：不重写 Phase 文档；不改基线；不引 se 之间的工程实现评审。
+• 权限范围：只读访问 docs/；产物写入 .meta-kim/state/default/runs/<runId>/ 目录；不修改任何源文档。
+• 风险等级：regulated_path（涉及跨 12 份文档 + 跨阶段追踪，影响公共发布可读性）。
+
+— Fetch: 证据范围 —
+必读材料（执行前必须读取并建立 fact card）：
+• 基线 A：docs/SCS_Software_Requirement.md（
+• 基线 B：docs/SCS_Software_Design.md（约 374 KB）
+• 审查对象：docs/Phase_1_SDK_Step.md ... docs/Phase_10_Integration_Step.md（10 份）
+可选外部证据：嵌入式系统 SDK/HAL/App/Plugins 合行业惯例"，由 meta-scout
+按需检索，不强制）。
+
+— Thinking: 期望的能力路由 —
+• 主 Owner：meta-prism（一致性 / 符合性 / 反 slop 审查）
+• 终 Gate：meta-warden（公共就绪 / 报告门禁
+（按需）：meta-conductor —— 当 Phase 数量需并发扇出时启用，按文档维度（需求-设计-实现一致性 / 跨阶段追踪矩阵 / 缺陷分级与修复建议）拆分 2-3 条并发 lane，每条 lane 明确 owner / loadout / merge owner / parallel group。
+• 检索（按需）：meta-scout —— 仅当基线术语或分层模型存在歧义、且影响审查结论时启用。
+• 禁止：把 governance agent 当作实施 worker；禁止用 general-purpose 替代 meta-prism。
+
+— Execution: 期望的执行形态 —
+阶段 A：Fetch 阶段先建立 fileChangeFactCard（12 份文档每份一卡）+ capabilityInventory（记录已读基线和阶段文档）。
+阶段 B：Execution 阶段建议如下并发 lane（Thinking 可细化）：
+  • Lane 1（一致性）：逐 Phase 比对与基线 Requirement / Design 的引用、命名、术语一致性。
+  • Lane 2（符合性）：逐 Phase 验证是否符合基线声明的分层、接口、约束、责任划分。
+  • Lane 3（追踪矩阵）：建立 需求项 → 设计项 → 阶段实现项 三列矩阵，标注覆盖、缺失、偏离。
+阶段 C：每条 lane 结束后回 meta-prism 汇总。
+
+— Review & Meta-Review —
+• meta-prism 必须对每条 finding 做对抗式复核（correctness / completeness / traceability 三视角，至少 2 视角通过才保留）。
+• meta-warden 检查审查标准本身是否达标、是否遗漏公共就绪项。
+
+— Verification: 验证证据 —
+每个 Blocker / Major finding 必须可由审查者以外的读者，凭报告中的「文件 + 章节锚点 + 原文引用」三件套独立复核。无独立复核链的 fin
+
+— Evolution —
+• 若发现审查过程中产生了可复用的"基线-阶段"审查模式或追踪矩阵模板，由 meta-chrysalis 经 meta-warden gate 写回 canonical/skills/meta-theory/references/（不直接写项目内文件）。
+• 否则记录 none-with-reason 与下次复用键。
+
+— 用户可见输出期望 —
+• 1 份主交付物 Markdown 报告（中文），结构：e 详细发现（按严重级排序）→ 修复建议清单 →验证证据链。
+• 在对话中保留：阶段进度通告（Fetch 完成 / Thinking 锁定 / 各 Execution lane 完成 / Review 关键发现 / 终态闭合）。
+• 关键决策点（如发现多版本基线、需用户裁决优弹原生选择面板。
+
+— 触发信号 —
+本任务由自然语言触发，无须用户显式调用 /meta-theory；进入治理路由后由 main thread 派发，禁止 main thread 直接执行审查。
+
+
+🚀 5 行快速触发版
+
+【Meta_Kim Type D 治理】以 docs/SCS_Software_Requirement.md 与 docs/SCS_Software_Design.md 为唯一基线，审查 docs/Phase_1_SDK_Step.md … docs/Phase_10_Integration_Step.md 共 10 份阶段文档的一致性与符合性。
+产物：1 份中文 Markdown 审查报告，含 需求→设计→阶段 三列追踪矩阵 + 分 Phase 发现（Blocker/Major/Minor/Noise 四级）+ 每条 finding 的「文件+章节+原文引用」三件套复核链。
+路由：meta-prism 主审 → meta-warden 终 Gate；Execution 阶段并发 Lane 1 一致性 / Lane 2 符合性 / Lane 3 追踪矩阵。
+权限：只读 docs/，报告写入 .meta-kim/state/default/runs/<runId>/，不修改任何源文档。
+触发：自然语言进入 meta-theory 治理路由，禁止 main thread 直接执行。

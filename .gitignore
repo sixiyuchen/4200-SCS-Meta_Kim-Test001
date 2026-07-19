@@ -1,0 +1,17 @@
+# Meta_Kim runtime projections（按 CLAUDE.md Install Scope 约定）
+.claude/
+.meta-kim/
+.codex/
+.cursor/
+.openclaw/
+.agents/        # Codex skill 目录（runtime projection）
+shared/         # shared hook dependencies（runtime projection）
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Node
+node_modules/
